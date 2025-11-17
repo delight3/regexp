@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <title>Document</title>
+    <style>
+      .highlightText {
+        background-color: #44393098;
+        /* Defines the style for highlighted text.
+           The background-color property sets the color to a semi-transparent dark brown (#44393098). */
+      }
+    </style>
+    <!-- This is the internal CSS block. The class "highlightText" will apply a background color to any matched text. -->
+  </head> 
+
+  <body>
+    <div class="text">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam cursus
+      maximus eros, non consequat nulla vulputate id. Sed porttitor quam a felis
+      viverra lacinia. Vestibulum vestibulum massa at orci ultrices, in maximus
+      tellus aliquam.
+    </div>
+    <!-- A <div> element that contains the placeholder text "Lorem ipsum". This text will be searched and highlighted. -->
+
+    <form>
+      <input
+        type="search"
+        id="srcInput"
+        onkeyup="highlightText()"
+        placeholder="Search..."
+        />
+    </form>
+
+    <script>
+      function highlightText() {
+        // JavaScript function to handle the search and highlight functionality.
+        
+        var srcInput = document.getElementById("srcInput");
+        // Retrieves the input element using its ID "srcInput" and stores it in the variable 'srcInput'.
+        
+        var srcValue = srcInput.value.trim();
+        // Gets the value the user typed into the input field and removes any leading/trailing whitespace using the 'trim()' method.
+        
+        var text = document.querySelector(".text");
+        // Selects the first element with the class "text" (in this case, the div containing the lorem ipsum text) and stores it in the 'text' variable.
+
+        if (srcValue !== "") {
+          // Checks if the input value (search query) is not an empty string.
+          
+          var content = text.textContent;
+          // Stores the plain text content of the selected 'text' div in the 'content' variable.
+          
+          var regex = new RegExp(srcValue, "gi");
+          // Creates a new regular expression object 'regex'. The pattern is the user's search query (srcValue).
+          // 'g' flag makes it search globally (all matches in the text), and 'i' makes it case-insensitive.
+          
+          var highlightedText = content.replace(
+            regex,
+            (match) => `<b class="highlightText">${match}</b>`
+          );
+          // Uses the 'replace()' function to replace all matches of the regular expression with the same text wrapped in a <b> element, 
+          // which is styled using the "highlightText" class (applies background color).
+          
+          text.innerHTML = highlightedText;
+          // Sets the HTML content of the 'text' div to the modified text, where matches are highlighted.
+        } else {
+          text.innerHTML = text.textContent;
+          // If the input field is empty, resets the content of the 'text' div to its original, unmodified text content.
+        }
+      }
+    </script>
+  </body>
+</html>

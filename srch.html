@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>   
+</head>
+<body>
+<p id="text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci aperiam architecto dolores,
+    ducimus eligendi eveniet exercitationem hic impedit, laboriosam maxime mollitia nisi officiis, quia quis reiciendis
+    saepe sequi tempora tempore!</p>
+<input type="text" id="search" onkeyup="searching()">
+
+<script>
+    function searching() {
+        var searched = document.getElementById("search").value;
+        if (searched !== "") {
+            var txt = document.getElementById("text").innerHTML;
+            var re = new RegExp(searched); //search for all instances
+            color =
+            newText = txt.replace(/re/g, `<mark>${searched}</mark>`);
+            document.getElementById("text").innerHTML = newText
+        }
+
+    }
+
+</script>
+
+</body>
+</html>
